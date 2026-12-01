@@ -32,7 +32,7 @@ pin-project-internal = { version = "=1.2.0", path = "pin-project-internal" }
 build-context = "0.1"
 pin-project-auxiliary-macro = { path = "tests/auxiliary/macro" }
 macrotest = { git = "https://github.com/taiki-e/macrotest.git", branch = "dev-old-msrv-syn" } # adjust overwrite behavior + no cargo-expand
-taiki-e-test-helper = "0.1"
+taiki-e-test-helper = "0.2"
 trybuild = { git = "https://github.com/taiki-e/trybuild.git", branch = "dev-old-msrv-syn" } # adjust overwrite behavior + lower MSRV
 
 [lints]
