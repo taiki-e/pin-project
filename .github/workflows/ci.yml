@@ -18,14 +18,14 @@ concurrency:
 
 jobs:
   tidy:
-    uses: taiki-e/github-actions/.github/workflows/tidy.yml@64535e607ea2bc43571fe978adaf5dbe191a1926 # 2026.11.26
+    uses: taiki-e/github-actions/.github/workflows/tidy.yml@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
     permissions:
       security-events: write # for github/codeql-action/*
     with:
       implicit_provenance_casts: false # we cast ptr to int to move check in test (addr requires Rust 1.84)
   test:
     needs: tidy
-    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@64535e607ea2bc43571fe978adaf5dbe191a1926 # 2026.11.26
+    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
     permissions:
       security-events: write # for github/codeql-action/*
     with:
