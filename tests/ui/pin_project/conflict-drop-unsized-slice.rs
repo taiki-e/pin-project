@@ -3,16 +3,6 @@
 use pin_project::pin_project;
 
 #[pin_project] //~ ERROR E0119
-struct TraitObject {
-    #[pin]
-    inner: dyn std::fmt::Debug,
-}
-
-impl Drop for TraitObject {
-    fn drop(&mut self) {}
-}
-
-#[pin_project] //~ ERROR E0119
 struct Slice {
     #[pin]
     inner: [u8],

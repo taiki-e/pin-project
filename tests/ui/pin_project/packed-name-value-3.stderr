@@ -1,0 +1,15 @@
+error: #[repr(packed)] attribute should not be name-value pair
+  --> tests/ui/pin_project/packed-name-value-3.rs:10:8
+   |
+10 | #[repr(packed = "")] //~ ERROR attribute should not be name-value pair
+   |        ^^^^^^^^^^^
+
+error[E0539]: malformed `repr` attribute input
+  --> tests/ui/pin_project/packed-name-value-3.rs:10:3
+   |
+10 | #[repr(packed = "")] //~ ERROR attribute should not be name-value pair
+   |   ^^^^^-----------^
+   |        |
+   |        expected a list or no arguments here
+   |
+   = note: for more information, visit <https://doc.rust-lang.org/reference/type-layout.html#representations>
