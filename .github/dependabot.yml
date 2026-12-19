@@ -15,6 +15,17 @@ updates:
       interval: monthly
     cooldown:
       default-days: 14
+    groups:
+      taiki-e/github-actions: { patterns: ['taiki-e/github-actions/*'] }
     commit-message:
-      prefix: ''
+      prefix: 'ci'
+    labels: []
+  - package-ecosystem: docker
+    directory: /tools/.tidy
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: 'tools'
     labels: []

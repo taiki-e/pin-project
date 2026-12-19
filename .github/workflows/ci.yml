@@ -18,17 +18,17 @@ concurrency:
 
 jobs:
   tidy:
-    uses: taiki-e/github-actions/.github/workflows/tidy.yml@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
+    uses: taiki-e/github-actions/.github/workflows/tidy.yml@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
     permissions:
       security-events: write # for github/codeql-action/*
     with:
       implicit_provenance_casts: false # we cast ptr to int to move check in test (addr requires Rust 1.84)
   test:
     needs: tidy
-    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
+    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
     permissions:
       security-events: write # for github/codeql-action/*
     with:
       rust: 1.71,stable,beta,nightly
-      additional-no-std-crates: tests/no-std,tests/rust-2015
+      no-std-additional-crates: tests/no-std,tests/rust-2015
       miri-args: --exclude no-core
