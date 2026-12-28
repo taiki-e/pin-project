@@ -12,6 +12,24 @@ Note: In this file, do not use the hard wrap in the middle of a sentence for com
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-19
+
+- Update to `syn` 3.0. ([#367](https://github.com/taiki-e/pin-project/pull/367))
+
+- Fix `Drop` impl check with always unsized type. ([#375](https://github.com/taiki-e/pin-project/pull/375), thanks @jadenfix)
+
+## [1.1.13] - 2026-05-13
+
+- Suppress `clippy::missing_trait_methods` lint in generated code.
+
+## [1.1.12] - 2026-05-05
+
+- Documentation improvements.
+
+## [1.1.11] - 2026-02-27
+
+- Enable [release immutability](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases).
+
 ## [1.1.10] - 2025-03-03
 
 - Suppress `clippy::elidable_lifetime_names` lint in generated code.
@@ -728,7 +746,11 @@ See also [tracking issue for 0.4 release](https://github.com/taiki-e/pin-project
 
 Initial release
 
-[Unreleased]: https://github.com/taiki-e/pin-project/compare/v1.1.10...HEAD
+[Unreleased]: https://github.com/taiki-e/pin-project/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/taiki-e/pin-project/compare/v1.1.13...v1.2.0
+[1.1.13]: https://github.com/taiki-e/pin-project/compare/v1.1.12...v1.1.13
+[1.1.12]: https://github.com/taiki-e/pin-project/compare/v1.1.11...v1.1.12
+[1.1.11]: https://github.com/taiki-e/pin-project/compare/v1.1.10...v1.1.11
 [1.1.10]: https://github.com/taiki-e/pin-project/compare/v1.1.9...v1.1.10
 [1.1.9]: https://github.com/taiki-e/pin-project/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/taiki-e/pin-project/compare/v1.1.7...v1.1.8

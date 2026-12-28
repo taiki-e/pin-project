@@ -6,7 +6,6 @@ error[E0277]: `PhantomPinned` cannot be unpinned
    |
    = note: consider using the `pin!` macro
            consider using `Box::pin` if you need to access the pinned value outside of the current scope
-   = help: see issue #48214
 help: add `#![feature(trivial_bounds)]` to the crate attributes to enable
    |
  5 + #![feature(trivial_bounds)]
@@ -25,7 +24,6 @@ note: required for `phantom_pinned::Wrapper<PhantomPinned>` to implement `Unpin`
    |
 14 |     impl<T> Unpin for Wrapper<T> where T: Unpin {}
    |             ^^^^^     ^^^^^^^^^^          ----- unsatisfied trait bound introduced here
-   = help: see issue #48214
 help: add `#![feature(trivial_bounds)]` to the crate attributes to enable
    |
  5 + #![feature(trivial_bounds)]
@@ -40,11 +38,10 @@ error[E0277]: `PhantomPinned` cannot be unpinned
    = note: consider using the `pin!` macro
            consider using `Box::pin` if you need to access the pinned value outside of the current scope
 note: required because it appears within the type `Inner`
-  --> tests/ui/unstable-features/trivial_bounds-feature-gate.rs:32:12
+  --> tests/ui/unstable-features/trivial_bounds-feature-gate.rs:32:18
    |
 32 |     struct Inner(PhantomPinned);
-   |            ^^^^^
-   = help: see issue #48214
+   |                  ^^^^^^^^^^^^^ required by this field
 help: add `#![feature(trivial_bounds)]` to the crate attributes to enable
    |
  5 + #![feature(trivial_bounds)]
@@ -59,16 +56,15 @@ error[E0277]: `PhantomPinned` cannot be unpinned
    = note: consider using the `pin!` macro
            consider using `Box::pin` if you need to access the pinned value outside of the current scope
 note: required because it appears within the type `Inner`
-  --> tests/ui/unstable-features/trivial_bounds-feature-gate.rs:32:12
+  --> tests/ui/unstable-features/trivial_bounds-feature-gate.rs:32:18
    |
 32 |     struct Inner(PhantomPinned);
-   |            ^^^^^
+   |                  ^^^^^^^^^^^^^ required by this field
 note: required for `inner::Wrapper<Inner>` to implement `Unpin`
   --> tests/ui/unstable-features/trivial_bounds-feature-gate.rs:40:13
    |
 40 |     impl<T> Unpin for Wrapper<T> where T: Unpin {}
    |             ^^^^^     ^^^^^^^^^^          ----- unsatisfied trait bound introduced here
-   = help: see issue #48214
 help: add `#![feature(trivial_bounds)]` to the crate attributes to enable
    |
  5 + #![feature(trivial_bounds)]

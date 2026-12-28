@@ -907,6 +907,7 @@ fn make_drop_impl(cx: &Context<'_>) -> TokenStream {
         // call-site span.
         let unsafety = <Token![unsafe]>::default();
         quote_spanned! { span =>
+            #[allow(clippy::missing_trait_methods)]
             impl #impl_generics _pin_project::__private::Drop for #ident #ty_generics
             #where_clause
             {
@@ -951,7 +952,9 @@ fn make_drop_impl(cx: &Context<'_>) -> TokenStream {
             // This will result in a compilation error, which is exactly what we want.
             trait #trait_ident {}
             #[allow(clippy::drop_bounds, drop_bounds)]
-            impl<T: _pin_project::__private::Drop> #trait_ident for T {}
+            impl<T: ?_pin_project::__private::Sized + _pin_project::__private::Drop>
+                #trait_ident for T
+            {}
             impl #impl_generics #trait_ident for #ident #ty_generics #where_clause {}
 
             // Generate a dummy impl of `PinnedDrop`, to ensure that the user cannot implement it.
@@ -1126,10 +1129,7 @@ fn ensure_not_packed(orig: &OriginalType<'_>, fields: Option<&Fields>) -> Result
         }
     }
 
-    let fields = match fields {
-        Some(fields) => fields,
-        None => return Ok(TokenStream::new()),
-    };
+    let Some(fields) = fields else { return Ok(TokenStream::new()) };
 
     // Workaround for https://github.com/taiki-e/pin-project/issues/32
     // Through the tricky use of proc macros, it's possible to bypass
@@ -1172,6 +1172,8 @@ fn ensure_not_packed(orig: &OriginalType<'_>, fields: Option<&Fields>) -> Result
     // Note:
     // - Lint-based tricks aren't perfect, but they're much better than nothing:
     //   https://github.com/taiki-e/pin-project-lite/issues/26
+    //   Since Rust 1.69, unaligned_references is a hard error, so this issue only
+    //   affects projects that using only very old compilers.
     //
     // - Enable both unaligned_references and safe_packed_borrows lints
     //   because unaligned_references lint does not exist in older compilers:

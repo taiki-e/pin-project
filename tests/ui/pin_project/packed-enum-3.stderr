@@ -1,0 +1,15 @@
+error: #[repr(packed)] attribute should be applied to a struct or union
+ --> tests/ui/pin_project/packed-enum-3.rs:9:8
+  |
+9 | #[repr(packed)] //~ attribute cannot be used on enums
+  |        ^^^^^^
+
+error: the `repr(packed)` attribute cannot be used on enums
+  --> tests/ui/pin_project/packed-enum-3.rs:9:3
+   |
+ 9 | #[repr(packed)] //~ attribute cannot be used on enums
+   |   ^^^^^^^^^^^^
+10 | #[pin_project]
+11 | enum E3 {
+   |
+   = help: the `repr(packed)` attribute can be applied to structs and unions

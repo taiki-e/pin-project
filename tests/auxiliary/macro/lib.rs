@@ -4,7 +4,7 @@
 
 use proc_macro::TokenStream;
 use quote::{ToTokens as _, format_ident, quote};
-use syn::{Field, FieldMutability, Fields, ItemStruct, Token, Visibility, parse_quote};
+use syn::{Field, FieldModifiers, Fields, ItemStruct, Token, Visibility, parse_quote};
 
 fn tokens2(tokens: TokenStream) -> proc_macro2::TokenStream {
     tokens.into()
@@ -45,14 +45,15 @@ pub fn hidden_repr_cfg_not_any(args: TokenStream, input: TokenStream) -> TokenSt
 #[proc_macro_attribute]
 pub fn add_pinned_field(_: TokenStream, input: TokenStream) -> TokenStream {
     let mut item: ItemStruct = syn::parse_macro_input!(input);
-    let fields = if let Fields::Named(fields) = &mut item.fields { fields } else { unreachable!() };
+    let Fields::Named(fields) = &mut item.fields else { unreachable!() };
     fields.named.push(Field {
         attrs: vec![parse_quote!(#[pin])],
         vis: Visibility::Inherited,
+        modifiers: FieldModifiers::default(),
         ident: Some(format_ident!("__field")),
         colon_token: Some(<Token![:]>::default()),
         ty: parse_quote!(::std::marker::PhantomPinned),
-        mutability: FieldMutability::None,
+        default: None,
     });
 
     item.into_token_stream().into()
@@ -63,8 +64,7 @@ pub fn remove_attr(args: TokenStream, input: TokenStream) -> TokenStream {
     let mut item: ItemStruct = syn::parse_macro_input!(input);
     match &*args.to_string() {
         "field_all" => {
-            let fields =
-                if let Fields::Named(fields) = &mut item.fields { fields } else { unreachable!() };
+            let Fields::Named(fields) = &mut item.fields else { unreachable!() };
             fields.named.iter_mut().for_each(|field| field.attrs.clear());
         }
         "struct_all" => item.attrs.clear(),

@@ -1,0 +1,69 @@
+error[E0277]: the size for values of type `T` cannot be known at compilation time
+ --> tests/ui/pin_project/project_replace_unsized_tuple_struct.rs:6:8
+  |
+6 | struct TupleStruct<T: ?Sized>(T);
+  |        ^^^^^^^^^^^^-^^^^^^^^^
+  |        |           |
+  |        |           this type parameter needs to be `Sized`
+  |        doesn't have a size known at compile-time
+  |
+note: required because it appears within the type `__TupleStructProjectionOwned<T>`
+ --> tests/ui/pin_project/project_replace_unsized_tuple_struct.rs:6:31
+  |
+6 | struct TupleStruct<T: ?Sized>(T);
+  |                               ^ required by this field
+  = note: the return type of a function must have a statically known size
+help: consider removing the `?Sized` bound to make the type parameter `Sized`
+  |
+6 - struct TupleStruct<T: ?Sized>(T);
+6 + struct TupleStruct<T>(T);
+  |
+
+error[E0277]: the size for values of type `T` cannot be known at compilation time
+ --> tests/ui/pin_project/project_replace_unsized_tuple_struct.rs:5:15
+  |
+5 | #[pin_project(project_replace)] //~ ERROR E0277
+  |               ^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+6 | struct TupleStruct<T: ?Sized>(T);
+  |                    - this type parameter needs to be `Sized`
+  |
+note: required because it appears within the type `TupleStruct<T>`
+ --> tests/ui/pin_project/project_replace_unsized_tuple_struct.rs:6:31
+  |
+6 | struct TupleStruct<T: ?Sized>(T);
+  |                               ^ required by this field
+  = help: unsized fn params are gated as an unstable feature
+help: consider removing the `?Sized` bound to make the type parameter `Sized`
+  |
+6 - struct TupleStruct<T: ?Sized>(T);
+6 + struct TupleStruct<T>(T);
+  |
+help: function arguments must have a statically known size, borrowed types always have a known size
+  |
+5 | #[pin_project(&project_replace)] //~ ERROR E0277
+  |               +
+
+error[E0277]: the size for values of type `T` cannot be known at compilation time
+ --> tests/ui/pin_project/project_replace_unsized_tuple_struct.rs:5:1
+  |
+5 | #[pin_project(project_replace)] //~ ERROR E0277
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+6 | struct TupleStruct<T: ?Sized>(T);
+  |                    - this type parameter needs to be `Sized`
+  |
+note: required because it appears within the type `TupleStruct<T>`
+ --> tests/ui/pin_project/project_replace_unsized_tuple_struct.rs:6:31
+  |
+6 | struct TupleStruct<T: ?Sized>(T);
+  |                               ^ required by this field
+note: required by an implicit `Sized` bound in `pin_project::__private::UnsafeOverwriteGuard`
+ --> src/lib.rs
+  |
+  |     pub struct UnsafeOverwriteGuard<T> {
+  |                                     ^ required by the implicit `Sized` requirement on this type parameter in `UnsafeOverwriteGuard`
+  = note: this error originates in the derive macro `::pin_project::__private::__PinProjectInternalDerive` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider removing the `?Sized` bound to make the type parameter `Sized`
+  |
+6 - struct TupleStruct<T: ?Sized>(T);
+6 + struct TupleStruct<T>(T);
+  |

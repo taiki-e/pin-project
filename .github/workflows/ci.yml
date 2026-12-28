@@ -1,7 +1,6 @@
 name: CI
 
-permissions:
-  contents: read
+permissions: {}
 
 on:
   pull_request:
@@ -9,53 +8,27 @@ on:
     branches:
       - main
       - dev
-      - v[0-9]+.[0-9]+
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '0 2 * * 5'
   workflow_dispatch:
-
-env:
-  CARGO_INCREMENTAL: 0
-  CARGO_NET_GIT_FETCH_WITH_CLI: true
-  CARGO_NET_RETRY: 10
-  CARGO_TERM_COLOR: always
-  RUST_BACKTRACE: 1
-  RUSTDOCFLAGS: -D warnings
-  RUSTFLAGS: -D warnings
-  RUSTUP_MAX_RETRIES: 10
-
-defaults:
-  run:
-    shell: bash --noprofile --norc -CeEuxo pipefail {0}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
-  miri:
-    uses: taiki-e/github-actions/.github/workflows/miri.yml@main
-  msrv:
-    uses: taiki-e/github-actions/.github/workflows/msrv.yml@main
-  test:
-    uses: taiki-e/github-actions/.github/workflows/test.yml@main
-    with:
-      rust: 1.56,stable,beta,nightly
   tidy:
-    uses: taiki-e/github-actions/.github/workflows/tidy.yml@main
+    uses: taiki-e/github-actions/.github/workflows/tidy.yml@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
     permissions:
-      contents: read
-      pull-requests: write # for gh pr edit --add-assignee
-      repository-projects: read # for gh pr edit --add-assignee
-    secrets: inherit
-
-  no-std:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: taiki-e/checkout-action@v1
-      - uses: taiki-e/github-actions/install-rust@nightly
-        with:
-          target: thumbv6m-none-eabi
-      - run: cargo build --manifest-path tests/no-std/Cargo.toml --target thumbv6m-none-eabi
-      - run: cargo build --manifest-path tests/rust-2015/Cargo.toml --target thumbv6m-none-eabi
+      security-events: write # for github/codeql-action/*
+    with:
+      implicit_provenance_casts: false # we cast ptr to int to move check in test (addr requires Rust 1.84)
+  test:
+    needs: tidy
+    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
+    permissions:
+      security-events: write # for github/codeql-action/*
+    with:
+      rust: 1.71,stable,beta,nightly
+      no-std-additional-crates: tests/no-std,tests/rust-2015
+      miri-args: --exclude no-core

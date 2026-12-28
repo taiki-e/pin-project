@@ -10,7 +10,8 @@
     future_incompatible,
     rust_2018_compatibility,
     rust_2021_compatibility,
-    rust_2024_compatibility
+    rust_2024_compatibility,
+    edition_future_compatibility
 )]
 // lints forbidden as a part of future_incompatible, rust_2018_compatibility, rust_2021_compatibility, rust_2024_compatibility are not included in the list below.
 // elided_lifetimes_in_paths, explicit_outlives_requirements, unused_extern_crates: included as a part of rust_2018_idioms
@@ -18,17 +19,19 @@
 // unstable_features: no way to generate #![feature(..)] by macros, expect for unstable inner attribute. and this lint is deprecated: https://doc.rust-lang.org/rustc/lints/listing/allowed-by-default.html#unstable-features
 // unused_crate_dependencies, must_not_suspend: unrelated
 // unsafe_code: checked in forbid_unsafe module
+// linker_messages, linker_info: not for code
+// deprecated_llvm_intrinsic: only related to unstable thing
+// dead_code_pub_in_binary: not related to library crate
 // TODO: Add warn-by-default lints for old versions?
 #![warn(
     ambiguous_negative_literals,
     closure_returning_async_block,
     deprecated_in_future,
     dereferencing_mut_binding,
-    fuzzy_provenance_casts,
     impl_trait_redundant_captures,
+    implicit_provenance_casts,
     invalid_reference_casting,
     let_underscore_drop,
-    lossy_provenance_casts,
     macro_use_extern_crate,
     meta_variable_misuse,
     missing_abi,
@@ -40,8 +43,11 @@
     noop_method_call,
     private_bounds,
     private_interfaces,
+    raw_borrows_via_references,
     redundant_imports,
     redundant_lifetimes,
+    resolving_to_items_shadowing_supertrait_items,
+    shadowing_supertrait_items,
     single_use_lifetimes,
     supertrait_item_shadowing_definition,
     supertrait_item_shadowing_usage,
@@ -59,10 +65,13 @@
 )]
 #![warn(clippy::all, clippy::pedantic, clippy::nursery, clippy::restriction)]
 #![allow(clippy::blanket_clippy_restriction_lints)] // this is a test, so enable all restriction lints intentionally.
+#![allow(clippy::inline_modules)] // use inline modules due to the structure of the test.
 #![allow(
     clippy::allow_attributes,
     clippy::allow_attributes_without_reason,
-    clippy::arbitrary_source_item_ordering
+    clippy::arbitrary_source_item_ordering,
+    clippy::deprecated_attributes_without_note,
+    clippy::deprecated_attributes_without_since
 )] // TODO
 
 /// Test for basic cases.
