@@ -1,1 +1,1 @@
-FROM ghcr.io/taiki-e/tidy@sha256:5c03c0fcdab12e15bbb47e80e921b3b0cc366d2bdfacd42724355fc2959670c4
+FROM ghcr.io/taiki-e/tidy@sha256:f60567f7354ef8bc2860f3a4cc8b2e9b6e708ff47f66a5aa97c48b8ee8af4101
